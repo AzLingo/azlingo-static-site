@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: azlingo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: azlingo
+      POSTGRES_PASSWORD: azlingo
+      POSTGRES_DB: azlingo
+    ports:
+      # 5432 = system PostgreSQL, 5433 = hr-crm project → use 5434 for AzLingo
+      - "5434:5432"
+    volumes:
+      - azlingo-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U azlingo -d azlingo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  azlingo-pgdata:

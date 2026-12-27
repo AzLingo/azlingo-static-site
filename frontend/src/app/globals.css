@@ -1,0 +1,400 @@
+@import "tailwindcss";
+
+/*
+ * ============================================================
+ *  Poppins — the original site's typeface (400/500/600/700).
+ *  Files migrated from the original static export:
+ *   - *-s.p.*.woff2        → latin subset
+ *   - *-s.*.woff2 (39 KB)  → latin-ext subset (ə, ş, ğ …)
+ * ============================================================
+ */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/a218039a3287bcfd-s.p.43zbiuwnnoiok.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/41e95f694c5c4549-s.2b_sldcwg6mn_.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/8e6fa89aa22d24ec-s.p.2o7m9ogm38dql.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/bdc7e24a509eb931-s.0ynx40_3oa9rk.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/e2334d715941921e-s.p.3o_v2fun1jzxk.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/0a7740363b4d4863-s.3ji57o093q1kd.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/47fe1b7cd6e6ed85-s.p.3bh2vc0w-r-ll.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/b53057dbf91a7acf-s.11ypmpdlzqdb_.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/*
+ * ============================================================
+ *  Design tokens — mirrors the original site's compiled theme
+ *  (colors are literal values from the original CSS so that
+ *  utilities like text-dark / bg-green / text-green-text work).
+ *
+ *  TODO (later stage): re-brand to the navy AzLingo logo colour
+ *  (#1B2A5C family) — edit --color-green* below in one pass.
+ * ============================================================
+ */
+@theme {
+  /* Brand — currently inherited from the original (green) design. */
+  --color-brand-primary: #0fa36d;
+  --color-brand-primary-dark: #032e1e;
+  --color-brand-accent: #20c997;
+  --color-brand-surface: #e8f6f0;
+
+  /* Original theme colours (used verbatim by the markup) */
+  --color-dark: #080808;
+  --color-green: #0fa36d;
+  --color-green-text: #0b7a52;
+  --color-yellow: #f6d74a;
+  --color-light: #858585;
+  --color-gray: #8e8e93;
+  --color-bg-gray: #f7f7f7;
+  --color-ring: #0fa36d;
+  --color-destructive: #ef4444;
+
+  /* Neutrals */
+  --color-ink: #080808;
+  --color-ink-soft: #3e3e3e;
+  --color-ink-muted: #56625c;
+  --color-ink-faint: #858585;
+  --color-line: #e3e7e5;
+  --color-canvas: #f8f8f8;
+
+  /* Typography scale from the original theme */
+  --text-pop-reg-16: 16px;
+  --text-pop-reg-16--line-height: 24px;
+  --text-pop-med-16: 16px;
+  --text-pop-med-16--line-height: 24px;
+  --text-pop-med-24: 24px;
+  --text-pop-med-24--line-height: 36px;
+  --text-med-20: 20px;
+  --text-med-20--line-height: 30px;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+:root {
+  color-scheme: light;
+}
+
+/*
+ * Original site's container override — 1rem gutters, hard 1440px cap
+ * (the !important beats Tailwind's breakpoint max-widths, exactly as
+ * in the reference stylesheet).
+ */
+.container {
+  padding-inline: calc(var(--spacing) * 4);
+  margin-inline: auto;
+  max-width: 1440px !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #fefefe;
+}
+
+body {
+  color: var(--color-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+ * ============================================================
+ *  Animations ported from the original stylesheet
+ * ============================================================
+ */
+
+/* Customer-logo marquee rows (two directions) */
+@keyframes vwyvtG_move-up {
+  0% {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translateY(calc(-33.3333% - 2.66667px));
+  }
+}
+@keyframes vwyvtG_move-down {
+  0% {
+    transform: translateY(calc(-33.3333% - 2.66667px));
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+@keyframes vwyvtG_move-left {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(calc(-33.3333% - 4px));
+  }
+}
+@keyframes vwyvtG_move-right {
+  0% {
+    transform: translate(calc(-33.3333% - 4px));
+  }
+  to {
+    transform: translate(0);
+  }
+}
+.vwyvtG_moveUp {
+  will-change: transform;
+  animation: 21.8s linear infinite vwyvtG_move-up;
+}
+.vwyvtG_moveDown {
+  will-change: transform;
+  animation: 21.8s linear infinite vwyvtG_move-down;
+}
+.vwyvtG_moveLeft {
+  will-change: transform;
+  animation: 29.1s linear infinite vwyvtG_move-left;
+}
+.vwyvtG_moveRight {
+  will-change: transform;
+  animation: 29.1s linear infinite vwyvtG_move-right;
+}
+
+/* Gentle float used by the hero ornaments */
+@keyframes MApInq_float {
+  0%,
+  to {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.MApInq_float {
+  animation: MApInq_float var(--float-duration, 5s) ease-in-out
+    var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+/* Hero floating popups (styled-jsx block from the original page) */
+@keyframes chat-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes hero-popup-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes hero-float {
+  0%,
+  to {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-2px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+.hero-popup {
+  animation: hero-popup-in 0.7s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--popup-delay) both,
+    hero-float var(--float-duration) ease-in-out calc(var(--popup-delay) + 0.7s)
+      infinite;
+}
+.hero-popup-1 {
+  --popup-delay: 0.4s;
+  --float-duration: 3.2s;
+}
+.hero-popup-2 {
+  --popup-delay: 0.65s;
+  --float-duration: 3.6s;
+}
+.hero-popup-3 {
+  --popup-delay: 0.9s;
+  --float-duration: 3.4s;
+}
+
+/* Hero heading: word-by-word blur reveal (as in the original) */
+@keyframes az-word-reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+.az-word-reveal {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+  animation: az-word-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-in reveal for sections (original used inline opacity/transform) */
+@keyframes az-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.az-reveal {
+  opacity: 0;
+}
+.az-reveal.is-visible {
+  animation: az-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Legacy helpers kept for components not yet migrated */
+@keyframes az-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.az-fade-up {
+  animation: az-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes az-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.az-marquee {
+  animation: az-marquee 40s linear infinite;
+}
+.az-marquee-slow {
+  animation: az-marquee 70s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vwyvtG_moveUp,
+  .vwyvtG_moveDown,
+  .vwyvtG_moveLeft,
+  .vwyvtG_moveRight,
+  .MApInq_float,
+  .az-marquee,
+  .az-marquee-slow,
+  .az-fade-up,
+  .az-word-reveal,
+  .hero-popup {
+    animation: none;
+  }
+  .az-reveal,
+  .az-reveal.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* No-JS fallback: never leave content hidden */
+@media (scripting: none) {
+  .az-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

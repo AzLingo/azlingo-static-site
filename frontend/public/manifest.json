@@ -1,0 +1,23 @@
+{
+  "name": "AzLingo — Azerbaijani Speech AI Platform",
+  "short_name": "AzLingo",
+  "description": "Azerbaijani STT, TTS, VoiceGuard and on-premise speech AI platform.",
+  "icons": [
+    {
+      "src": "/icon1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo-azlingo.png",
+      "sizes": "640x640",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0fa36d",
+  "background_color": "#ffffff",
+  "start_url": "/az",
+  "display": "standalone"
+}

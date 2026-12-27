@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Azerbaijani Speech AI Platform | AzLingo",
+    "description": "Azerbaijani STT, TTS, VoiceGuard and on-premise speech AI platform. Speak and listen in Azerbaijani with AzLingo.",
+    "keywords": "Azerbaijani STT,Azerbaijani TTS,speech AI,AzLingo,Azerbaijani speech AI,voice agent,on-premise AI"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "whyUs": "Why us",
+    "plans": "Plans",
+    "contact": "Contact",
+    "login": "Log in",
+    "startFree": "Start free",
+    "skipToContent": "Skip to content"
+  },
+  "hero": {
+    "line1": "Azerbaijani language",
+    "line2": "Speech AI",
+    "line3": "Platform",
+    "ctaDemo": "Request a demo",
+    "dashboard": {
+      "title": "Voice requests",
+      "filters": {
+        "all": "All",
+        "allCount": "22",
+        "mine": "My requests",
+        "mineCount": "4",
+        "pending": "Pending",
+        "pendingCount": "12",
+        "errors": "Errors",
+        "errorsCount": "2",
+        "blocked": "Blocked"
+      },
+      "servicesTitle": "Services",
+      "services": ["Telegram Bot", "STT API", "TTS API"],
+      "endpoints": ["hello@azlingo.ai", "stt.azlingo.ai", "tts.azlingo.ai"],
+      "products": ["VoiceGuard", "Agent Core", "On-Prem"],
+      "tagsTitle": "Tags",
+      "tags": [
+        { "emoji": "💙", "label": "stt-ready" },
+        { "emoji": "❤️", "label": "tts-active" },
+        { "emoji": "💛", "label": "dataset" },
+        { "emoji": "💚", "label": "voiceguard" },
+        { "emoji": "🧡", "label": "api-access" }
+      ],
+      "notice": "Dear Günel Quliyeva, your Pro subscription has 42 minutes of TTS quota left this month.",
+      "search": "Search",
+      "sortLabel": "Open, Last activity: newest to oldest",
+      "requests": [
+        { "name": "Aysel Əliyeva", "time": "16:00", "text": "Hello, I have a question about Azerbaijani STT accuracy...", "badge": "1", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Rəşad Quliyev", "time": "16:00", "text": "We would like to learn the on-premise setup terms for a bank...", "badge": "3", "tag": "tts-active", "emoji": "❤️" },
+        { "name": "Fidan İsmayılova", "time": "15:59", "text": "I would like to request a voice agent demo...", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Nigar Məmmədova", "time": "15:32", "text": "Yes, AzLingo voice requests run through the STT, agent and TTS flow...", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Elvin Həsənov", "time": "15:05", "text": "Great, working with the team on models and datasets...", "tag": "tts-active", "emoji": "❤️" },
+        { "name": "Tural Əliyev", "time": "14:56", "text": "Of course. API keys and usage limits...", "tag": "dataset", "emoji": "💛" },
+        { "name": "Murad Qasımov", "time": "14:56", "text": "Voice samples from the Telegram bot are securely...", "tag": "stt-ready", "emoji": "💙" }
+      ],
+      "panel": {
+        "voiceFlow": "Voice flow",
+        "metadata": "Metadata",
+        "contactName": "Günel Quliyeva",
+        "day": "Today",
+        "message": "Hello. I wanted to see a voice agent example in Azerbaijani.",
+        "time": "15:59",
+        "sttApi": "STT API",
+        "agent": "Agent",
+        "placeholder": "Send a voice request or type the result as text.",
+        "addTranscription": "Add transcription",
+        "voiceAnswer": "Create voice answer",
+        "new": "NEW",
+        "reply": "Hello! Speak in Azerbaijani — I can listen to your request and answer it.",
+        "tagsTitle": "Tags",
+        "finish": "Finish"
+      }
+    }
+  },
+  "customers": {
+    "alt": "Customer logos"
+  },
+  "features": {
+    "title": "Powering the Azerbaijani language in the digital world",
+    "subtitle": "AzLingo converts Azerbaijani speech to text and text to natural speech. Data and models stay on local infrastructure, giving organizations full control.",
+    "items": [
+      { "title": "STT — speech to text", "text": "Our in-house Whisper-based model converts Azerbaijani speech into accurate text.", "image": "/images/features/feature-ai-chat.png" },
+      { "title": "TTS — natural Azerbaijani voice", "text": "Convert Azerbaijani text into natural, clear speech with male and female profiles.", "image": "/images/features/feature-omnichannel.png" },
+      { "title": "API and integration", "text": "Connect STT and TTS services to web, mobile and internal systems via REST API.", "image": "/images/features/feature-tags.png" },
+      { "title": "Agentic AI core", "text": "STT, LLM agent and TTS run in a single flow; tools adapt to the real task at hand.", "image": "/images/features/feature-ai-routing.png" },
+      { "title": "On-premise and sovereignty", "text": "Models, data and the inference engine can be deployed inside Azerbaijan.", "image": "/images/features/feature-automation-flow.png" },
+      { "title": "Measured quality", "text": "Research measured 94% similarity, 90% intelligibility and 88% naturalness.", "image": "/images/features/feature-csat-reports.png" }
+    ]
+  },
+  "platform": {
+    "blocks": [
+      {
+        "title": "Manage voice requests in one platform",
+        "text": "Process voice queries coming from the Telegram bot, web interface and API in the same flow. Track STT results, check agent answers and return them as voice via TTS.",
+        "images": ["/images/platform/info-customers-1.png", "/images/platform/info-customers-2.png"]
+      },
+      {
+        "title": "Teach Azerbaijani with real data",
+        "text": "Consent-based 1–20 second voice samples are cleaned, verified and prepared for model training. This is how local phonetics and speaking style are learned more accurately.",
+        "images": ["/images/platform/info-customers-3.png", "/images/platform/info-customers-4.png", "/images/platform/info-customers-5.png"]
+      },
+      {
+        "title": "STT, agent, TTS and VoiceGuard",
+        "text": "The user speaks, the system converts to text, the LLM agent uses tools to prepare the answer and returns it in a natural voice. VoiceGuard is designed to detect spoofed voices.",
+        "images": ["/images/platform/info-customers-6.png", "/images/platform/info-customers-7.png", "/images/platform/info-customers-8.png"]
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "How AzLingo works",
+    "dashboardAlt": "dashboard",
+    "steps": [
+      { "title": "Voice is collected", "text": "The @azlingobot Telegram bot collects Azerbaijani voice samples with consent.", "image": "/images/dashboard/dashboard-stats-1.png" },
+      { "title": "Data is cleaned", "text": "Audio clips are cleaned, transcripts are verified and added to the training dataset.", "image": "/images/dashboard/dashboard-stats-2.png" },
+      { "title": "Models are trained", "text": "Whisper STT is fine-tuned and TTS models are adapted to Azerbaijani speech.", "image": "/images/dashboard/dashboard-stats-3.png" },
+      { "title": "Launched via API", "text": "STT, TTS and agent flows connect to real products through a secure API.", "image": "/images/dashboard/dashboard-stats-4.png" }
+    ]
+  },
+  "telegram": {
+    "badge": "Telegram bot",
+    "title": "AzLingo is always with you via Telegram",
+    "text": "@azlingobot converts Azerbaijani text to a WAV file with a male or female profile and collects voice samples for research with consent",
+    "features": ["Voice answers", "Live transcription"],
+    "ctaTelegram": "Open Telegram bot",
+    "ctaApi": "View API docs",
+    "appAlt": "AzLingo voice interface"
+  },
+  "plans": {
+    "title": "Choose the right AzLingo usage model",
+    "subtitle": "Flexible plans from hackathon demos to state and bank level on-premise solutions.",
+    "perMonth": "/ month",
+    "bestSelling": "Best seller",
+    "items": [
+      {
+        "name": "Free",
+        "audience": "For personal testing and demos",
+        "price": "₼ 0",
+        "cta": "Start free",
+        "features": ["100 minutes of STT/TTS per month", "Text-to-speech in the Telegram bot", "Male and female voice profiles", "Consent-based voice sample collection"]
+      },
+      {
+        "name": "Pro",
+        "audience": "For individual users",
+        "price": "₼ 19",
+        "cta": "Start free",
+        "badge": true,
+        "features": ["1,500 minutes of STT/TTS per month", "REST API and webhook access", "LLM tool integration for agent flows", "Usage limits and reporting dashboard"]
+      },
+      {
+        "name": "Business",
+        "audience": "For product teams",
+        "price": "₼ 99",
+        "cta": "Request demo",
+        "features": ["10,000 minutes of STT/TTS per month", "Team, role and API key management", "VoiceGuard pilot module", "Priority technical support"]
+      },
+      {
+        "name": "On-Prem",
+        "audience": "For government and banks",
+        "price": "Custom",
+        "cta": "Request demo",
+        "features": ["Custom pricing for every organization", "On-premise or private cloud deployment", "Data retained within the country", "SLA, audit and security documentation"]
+      }
+    ]
+  },
+  "sovereignty": {
+    "title": "Take Azerbaijani AI back into your own hands",
+    "text": "Keep data, models and voice services on local infrastructure. Work faster and more securely with a single API for STT, TTS and agentic flows.",
+    "ctaContact": "Contact for demo",
+    "ctaFree": "Start free"
+  },
+  "cta": {
+    "title": "Ready to build Azerbaijani speech AI together?",
+    "text": "Get started with AzLingo and manage Azerbaijani voice services from a single platform.",
+    "button": "Request demo"
+  },
+  "footer": {
+    "tagline1": "Your Azerbaijani language.",
+    "tagline2": "One platform for speech AI.",
+    "columns": {
+      "company": "Company",
+      "legal": "Security & Legal",
+      "resources": "Resources",
+      "contact": "Contact"
+    },
+    "links": {
+      "contact": "Contact",
+      "whyUs": "Why Us",
+      "faq": "FAQ",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy",
+      "terms": "Terms of Service",
+      "subprocessors": "Subprocessors",
+      "dpa": "Data Processing Agreement",
+      "security": "Security",
+      "signup": "Sign up",
+      "help": "Help center",
+      "status": "System status",
+      "bot": "@azlingobot",
+      "api": "api.azlingo.ai",
+      "email": "hello@azlingo.ai"
+    },
+    "copyright": "© 2026 AzLingo. All rights reserved.",
+    "techLabel": "Technology:"
+  },
+  "locale": {
+    "name": "English",
+    "flag": "🇬🇧",
+    "switch": "Language"
+  },
+  "placeholder": {
+    "backHome": "Back to home",
+    "comingSoon": "This page is being prepared",
+    "description": "Work is in progress on this section. It will be here soon."
+  }
+}

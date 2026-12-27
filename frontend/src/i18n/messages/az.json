@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Azərbaycan Səsli AI Platforması | AzLingo",
+    "description": "Azərbaycan dili üçün STT, TTS, VoiceGuard və on-premise səsli AI platforması. AzLingo ilə Azərbaycan dilində danışın və eşidin.",
+    "keywords": "Azərbaycan STT,Azərbaycan TTS,səsli AI,AzLingo,Azerbaijani speech AI,voice agent,on-premise AI"
+  },
+  "nav": {
+    "home": "Ana səhifə",
+    "features": "İmkanlar",
+    "whyUs": "Niyə biz",
+    "plans": "Planlar",
+    "contact": "Əlaqə",
+    "login": "Daxil ol",
+    "startFree": "Pulsuz başla",
+    "skipToContent": "Əsas məzmuna keç"
+  },
+  "hero": {
+    "line1": "Azərbaycan dilində",
+    "line2": "Səsli AI",
+    "line3": "Platforması",
+    "ctaDemo": "Demo istəyin",
+    "dashboard": {
+      "title": "Səsli sorğular",
+      "filters": {
+        "all": "Hamısı",
+        "allCount": "22",
+        "mine": "Mənim sorğularım",
+        "mineCount": "4",
+        "pending": "Gözləyən",
+        "pendingCount": "12",
+        "errors": "Xəta alınanlar",
+        "errorsCount": "2",
+        "blocked": "Bloklananlar"
+      },
+      "servicesTitle": "Xidmətlər",
+      "services": ["Telegram Bot", "STT API", "TTS API"],
+      "endpoints": ["hello@azlingo.ai", "stt.azlingo.ai", "tts.azlingo.ai"],
+      "products": ["VoiceGuard", "Agent Core", "On-Prem"],
+      "tagsTitle": "Etiketlər",
+      "tags": [
+        { "emoji": "💙", "label": "stt-ready" },
+        { "emoji": "❤️", "label": "tts-active" },
+        { "emoji": "💛", "label": "dataset" },
+        { "emoji": "💚", "label": "voiceguard" },
+        { "emoji": "🧡", "label": "api-access" }
+      ],
+      "notice": "Hörmətli Günel Quliyeva, Pro abunəliyinizdə bu ay üçün 42 dəqiqə TTS limiti qalıb.",
+      "search": "Axtar",
+      "sortLabel": "Açıq, Son aktivlik: yenidən köhnəyə",
+      "requests": [
+        { "name": "Aysel Əliyeva", "time": "16:00", "text": "Salam, Azərbaycan dilində STT dəqiqliyi haqqında sualım var...", "badge": "1", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Rəşad Quliyev", "time": "16:00", "text": "Bank üçün on-premise quraşdırma şərtlərini öyrənmək istəyirik...", "badge": "3", "tag": "tts-active", "emoji": "❤️" },
+        { "name": "Fidan İsmayılova", "time": "15:59", "text": "Səsli agent demosu üçün müraciət etmək istəyirəm...", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Nigar Məmmədova", "time": "15:32", "text": "Bəli, AzLingo səsli sorğuları STT, agent və TTS axınında...", "tag": "stt-ready", "emoji": "💙" },
+        { "name": "Elvin Həsənov", "time": "15:05", "text": "Əla, modellər və datasetlər üzərində komanda ilə...", "tag": "tts-active", "emoji": "❤️" },
+        { "name": "Tural Əliyev", "time": "14:56", "text": "Əlbəttə. API açarlarını və istifadə limitlərini...", "tag": "dataset", "emoji": "💛" },
+        { "name": "Murad Qasımov", "time": "14:56", "text": "Telegram botundan gələn səs nümunələri təhlükəsiz şəkildə...", "tag": "stt-ready", "emoji": "💙" }
+      ],
+      "panel": {
+        "voiceFlow": "Səsli axın",
+        "metadata": "Metadata",
+        "contactName": "Günel Quliyeva",
+        "day": "Bu gün",
+        "message": "Salam. Azərbaycan dilində səsli agent nümunəsini görmək istəyirdim.",
+        "time": "15:59",
+        "sttApi": "STT API",
+        "agent": "Agent",
+        "placeholder": "Səsli sorğu göndərin və ya nəticəni mətn kimi yazın.",
+        "addTranscription": "Transkripsiya əlavə et",
+        "voiceAnswer": "Səsli cavab yarat",
+        "new": "YENİ",
+        "reply": "Salam! Azərbaycan dilində danışın — sorğunuzu dinləyib cavablandıra bilərəm.",
+        "tagsTitle": "Etiketlər",
+        "finish": "Tamamla"
+      }
+    }
+  },
+  "customers": {
+    "alt": "Müştəri loqoları"
+  },
+  "features": {
+    "title": "Azərbaycan dilini rəqəmsal dünyada gücləndiririk",
+    "subtitle": "AzLingo Azərbaycan dilində nitqi mətnə, mətni isə təbii səsə çevirir. Məlumatlar və modellər yerli infrastrukturda qalır, təşkilatlar üçün tam nəzarət təmin olunur.",
+    "items": [
+      { "title": "STT — nitqi mətnə", "text": "Öz serverimizdə işləyən Whisper əsaslı model Azərbaycan danışığını dəqiq mətnə çevirir.", "image": "/images/features/feature-ai-chat.png" },
+      { "title": "TTS — təbii Azərbaycan səsi", "text": "Azərbaycan mətnini kişi və qadın profilləri ilə təbii, anlaşıqlı səsə çevirin.", "image": "/images/features/feature-omnichannel.png" },
+      { "title": "API və inteqrasiya", "text": "STT və TTS xidmətlərini REST API ilə veb, mobil və daxili sistemlərə qoşun.", "image": "/images/features/feature-tags.png" },
+      { "title": "Agentic AI nüvəsi", "text": "STT, LLM agent və TTS vahid axında işləyir; alətlər real məsələyə uyğun dəyişilir.", "image": "/images/features/feature-ai-routing.png" },
+      { "title": "On-premise və suverenlik", "text": "Model, məlumat və inference mühərriki Azərbaycan daxilində yerləşdirilə bilər.", "image": "/images/features/feature-automation-flow.png" },
+      { "title": "Ölçülmüş keyfiyyət", "text": "Araşdırmada 94% oxşarlıq, 90% anlaşıqlılıq və 88% təbiilik ölçülüb.", "image": "/images/features/feature-csat-reports.png" }
+    ]
+  },
+  "platform": {
+    "blocks": [
+      {
+        "title": "Səsli müraciətləri bir platformada idarə edin",
+        "text": "Telegram botu, veb interfeys və API-dən gələn səsli sorğuları eyni axında emal edin. STT nəticələrini izləyin, agent cavabını yoxlayın və TTS ilə cavabı səsli qaytarın.",
+        "images": ["/images/platform/info-customers-1.png", "/images/platform/info-customers-2.png"]
+      },
+      {
+        "title": "Azərbaycan dilinə real məlumatlarla öyrədin",
+        "text": "Razılıqla toplanan 1–20 saniyəlik səs nümunələri təmizlənir, yoxlanılır və model təlimi üçün hazırlanır. Beləcə yerli fonetika və danışıq üslubu daha dəqiq öyrənilir.",
+        "images": ["/images/platform/info-customers-3.png", "/images/platform/info-customers-4.png", "/images/platform/info-customers-5.png"]
+      },
+      {
+        "title": "STT, agent, TTS və VoiceGuard",
+        "text": "İstifadəçi danışır, sistem mətnə çevirir, LLM agent alətlərdən istifadə edərək cavabı hazırlayır və təbii səslə qaytarır. VoiceGuard saxta səslərin aşkarlanması üçün nəzərdə tutulub.",
+        "images": ["/images/platform/info-customers-6.png", "/images/platform/info-customers-7.png", "/images/platform/info-customers-8.png"]
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "AzLingo necə işləyir?",
+    "dashboardAlt": "dashboard",
+    "steps": [
+      { "title": "Səs toplanır", "text": "Telegram botu @azlingobot razılıqla Azərbaycan dilində səs nümunələri toplayır.", "image": "/images/dashboard/dashboard-stats-1.png" },
+      { "title": "Məlumat təmizlənir", "text": "Səs kliplər təmizlənir, transkripsiyalar yoxlanılır və təlim datasetinə əlavə olunur.", "image": "/images/dashboard/dashboard-stats-2.png" },
+      { "title": "Modellər öyrədilir", "text": "Whisper STT fine-tune olunur, TTS modelləri Azərbaycan nitqinə uyğunlaşdırılır.", "image": "/images/dashboard/dashboard-stats-3.png" },
+      { "title": "API ilə işə salınır", "text": "STT, TTS və agent axını təhlükəsiz API ilə real məhsullara qoşulur.", "image": "/images/dashboard/dashboard-stats-4.png" }
+    ]
+  },
+  "telegram": {
+    "badge": "Telegram bot",
+    "title": "Telegram bot ilə AzLingo hər zaman yanınızda",
+    "text": "@azlingobot Azərbaycan mətnini kişi və ya qadın profili ilə WAV faylına çevirir və tədqiqat üçün razılıqla səs nümunələri toplayır",
+    "features": ["Səsli cavablar", "Canlı transkripsiya"],
+    "ctaTelegram": "Telegram botuna keç",
+    "ctaApi": "API sənədlərinə bax",
+    "appAlt": "AzLingo səsli interfeys"
+  },
+  "plans": {
+    "title": "AzLingo üçün uyğun istifadə modelini seçin",
+    "subtitle": "Hackathon demosundan dövlət və bank səviyyəli on-premise həllərə qədər çevik planlar.",
+    "perMonth": "/ ay",
+    "bestSelling": "Ən çox satılan",
+    "items": [
+      {
+        "name": "Free",
+        "audience": "Fərdi sınaq və demo üçün",
+        "price": "₼ 0",
+        "cta": "Pulsuz başla",
+        "features": ["Ayda 100 dəqiqə STT/TTS", "Telegram botunda mətn-səs çevrilməsi", "Kişi və qadın səs profilləri", "Razılıqla səs nümunəsi toplama"]
+      },
+      {
+        "name": "Pro",
+        "audience": "Fərdi istifadəçilər üçün",
+        "price": "₼ 19",
+        "cta": "Pulsuz başla",
+        "badge": true,
+        "features": ["Ayda 1 500 dəqiqə STT/TTS", "REST API və webhook girişi", "Agent axını üçün LLM alət inteqrasiyası", "İstifadə limiti və hesabat paneli"]
+      },
+      {
+        "name": "Business",
+        "audience": "Məhsul komandaları üçün",
+        "price": "₼ 99",
+        "cta": "Demo istəyin",
+        "features": ["Ayda 10 000 dəqiqə STT/TTS", "Komanda, rol və API açar idarəetməsi", "VoiceGuard pilot modulu", "Prioritet texniki dəstək"]
+      },
+      {
+        "name": "On-Prem",
+        "audience": "Dövlət və banklar üçün",
+        "price": "Xüsusi",
+        "cta": "Demo istəyin",
+        "features": ["Hər qurum üçün xüsusi hesablama", "On-premise və ya özəl bulud quraşdırma", "Məlumatların ölkə daxilində saxlanması", "SLA, audit və təhlükəsizlik sənədləri"]
+      }
+    ]
+  },
+  "sovereignty": {
+    "title": "Azərbaycan dilində AI-nı özünüzə qaytarın",
+    "text": "Məlumatları, modelləri və səs xidmətlərini yerli infrastrukturda saxlayın. STT, TTS və agentic axınlar üçün vahid API ilə daha sürətli və təhlükəsiz işləyin.",
+    "ctaContact": "Demo üçün əlaqə",
+    "ctaFree": "Pulsuz başla"
+  },
+  "cta": {
+    "title": "Azərbaycan səsli AI-nı birlikdə qurmağa hazırsınız?",
+    "text": "AzLingo ilə başlayın və Azərbaycan dilində səsli xidmətləri bir platformadan idarə edin.",
+    "button": "Demo istə"
+  },
+  "footer": {
+    "tagline1": "Azərbaycan diliniz.",
+    "tagline2": "Səsli AI üçün bir platforma.",
+    "columns": {
+      "company": "Şirkət",
+      "legal": "Təhlükəsizlik və Hüquq",
+      "resources": "Resurslar",
+      "contact": "Əlaqə"
+    },
+    "links": {
+      "contact": "Əlaqə",
+      "whyUs": "Niyə Biz",
+      "faq": "FAQ",
+      "privacy": "Məxfilik Siyasəti",
+      "cookies": "Kuki Siyasəti",
+      "terms": "Xidmət Şərtləri",
+      "subprocessors": "Alt Prosessorlarımız",
+      "dpa": "Məlumatların Emalı Müqaviləsi",
+      "security": "Təhlükəsizlik",
+      "signup": "Qeydiyyat",
+      "help": "Yardım mərkəzi",
+      "status": "Sistem statusu",
+      "bot": "@azlingobot",
+      "api": "api.azlingo.ai",
+      "email": "hello@azlingo.ai"
+    },
+    "copyright": "© 2026 AzLingo. Bütün hüquqlar qorunur.",
+    "techLabel": "Texnologiya:"
+  },
+  "locale": {
+    "name": "Azərbaycan",
+    "flag": "🇦🇿",
+    "switch": "Dil"
+  },
+  "placeholder": {
+    "backHome": "Ana səhifəyə qayıt",
+    "comingSoon": "Bu səhifə hazırlanır",
+    "description": "Bu bölmə üzərində iş gedir. Tezliklə burada olacaq."
+  }
+}
