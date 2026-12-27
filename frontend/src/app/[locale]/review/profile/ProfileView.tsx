@@ -112,6 +112,7 @@ export default function ProfileView() {
     if (!profile) return [];
     const q = searchText.trim().toLowerCase();
     return profile.items.filter((it) => {
+      if (it.event_type === "listened") return false;
       if (filterEvent !== "all" && it.event_type !== filterEvent) return false;
       if (q) {
         const hay = `${it.video_id} ${it.path} ${it.transcript ?? ""} ${it.flag_reason ?? ""}`.toLowerCase();
@@ -128,7 +129,7 @@ export default function ProfileView() {
           <div>
             <span className="review-eyebrow">REVIEWER PROFILE & HISTORY</span>
             <h1>{profile ? `@${profile.username}` : "Profile Activity"}</h1>
-            <p>Full audit trail of every clip listened to, approved, edited, flagged, or moved to bin.</p>
+            <p>Full audit trail of every clip approved, edited, flagged, or moved to bin.</p>
           </div>
           <div className="flex items-center gap-2">
             <Link className="review-secondary" href={`/${locale}/review`}>
@@ -159,7 +160,6 @@ export default function ProfileView() {
               <div className="review-kpi-card"><span>Edited</span><b>{profile.counts.edited}</b></div>
               <div className="review-kpi-card"><span>Flagged</span><b>{profile.counts.flagged}</b></div>
               <div className="review-kpi-card"><span>Moved to Bin</span><b>{profile.counts.rejected}</b></div>
-              <div className="review-kpi-card"><span>Listened</span><b>{profile.counts.listened}</b></div>
             </div>
 
             <section className="review-card review-team">
@@ -173,8 +173,6 @@ export default function ProfileView() {
                     <option value="flagged">Flagged</option>
                     <option value="rejected">Moved to Bin</option>
                     <option value="restored">Restored</option>
-                    <option value="listened">Listened</option>
-                    <option value="opened">Opened</option>
                   </select>
                 </label>
                 <label>

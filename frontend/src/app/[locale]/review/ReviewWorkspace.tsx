@@ -618,7 +618,7 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                   <div>
                     <span className="review-eyebrow">VOLUNTEER WORKLOAD</span>
                     <h2>Team progress</h2>
-                    <p>Each clip is assigned to one reviewer. “Listened” counts when playback reaches the end.</p>
+                    <p>Each clip is assigned to one reviewer. Click any volunteer to inspect their full history.</p>
                   </div>
                   <span className="review-team-count">{accounts.length} accounts</span>
                 </div>
@@ -783,7 +783,7 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
 
                 <div className="review-table-scroll">
                   <table className="review-team-table">
-                    <thead><tr><th>Volunteer</th><th>Assigned</th><th>Opened</th><th>Listened</th><th>Approved</th><th>Edited</th><th>Flagged</th><th>Rejected</th><th>Last Active (DD:MM:YY 24h)</th><th>Account</th></tr></thead>
+                    <thead><tr><th>Volunteer</th><th>Assigned</th><th>Opened</th><th>Approved</th><th>Edited</th><th>Flagged</th><th>Rejected</th><th>Last Active (DD:MM:YY 24h)</th><th>Account</th></tr></thead>
                     <tbody>
                       {accounts.map((account) => (
                         <tr key={account.id}>
@@ -800,7 +800,6 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                           </td>
                           <td>{account.assigned_total}<small>{account.assigned_pending} pending</small></td>
                           <td>{account.opened_count}</td>
-                          <td>{account.listened_count}</td>
                           <td>{account.verified_count}</td>
                           <td>{account.edited_count}</td>
                           <td>{account.flagged_count ?? 0}</td>
@@ -818,7 +817,7 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                           </td>
                         </tr>
                       ))}
-                      {accounts.length === 0 && <tr><td colSpan={10} className="review-no-accounts">No volunteer accounts yet. Create the first account above.</td></tr>}
+                      {accounts.length === 0 && <tr><td colSpan={9} className="review-no-accounts">No volunteer accounts yet. Create the first account above.</td></tr>}
                     </tbody>
                   </table>
                 </div>

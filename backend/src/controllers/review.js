@@ -194,7 +194,7 @@ SET assigned_to = $2,
     lock_expires_at = now() + interval '5 minutes',
     updated_at = now()
 WHERE task_id = $1
-  AND state = 'pending'
+  AND state IN ('pending', 'flagged')
   AND (assigned_to IS NULL OR assigned_to = $2 OR lock_expires_at IS NULL OR lock_expires_at < now())
 RETURNING task_id`,
     [taskId, req.reviewerUsername],
@@ -221,12 +221,17 @@ export const getReviewProfile = asyncHandler(async (req, res) => {
   const targetUser = req.reviewerRole === "admin" && requested ? requested : req.reviewerUsername;
 
   const { rows: actRows } = await query(
-    `SELECT a.id, a.reviewer_username, a.task_id, a.event_type, a.created_at, a.details,
-            t.video_id, t.clip_path, t.title, t.state AS task_state, t.flag_reason
-     FROM review_activity a
-     LEFT JOIN review_tasks t ON t.task_id = a.task_id
-     WHERE a.reviewer_username = $1
-     ORDER BY a.created_at DESC
+    `SELECT * FROM (
+       SELECT DISTINCT ON (a.task_id)
+              a.id, a.reviewer_username, a.task_id, a.event_type, a.created_at, a.details,
+              t.video_id, t.clip_path, t.title, t.state AS task_state, t.flag_reason
+       FROM review_activity a
+       LEFT JOIN review_tasks t ON t.task_id = a.task_id
+       WHERE a.reviewer_username = $1
+         AND a.event_type IN ('verified', 'edited', 'flagged', 'rejected', 'restored')
+       ORDER BY a.task_id, a.created_at DESC
+     ) latest
+     ORDER BY latest.created_at DESC
      LIMIT 500`,
     [targetUser],
   );
@@ -307,7 +312,7 @@ export const logReviewActivity = asyncHandler(async (req, res) => {
      WHERE assigned_to = $1 AND task_id <> $2 AND state = 'pending'`,
     [req.reviewerUsername, taskId],
   );
-  const { rows } = await query("SELECT assigned_to FROM review_tasks WHERE task_id = $1 AND state = 'pending'", [taskId]);
+  const { rows } = await query("SELECT assigned_to FROM review_tasks WHERE task_id = $1 AND state IN ('pending', 'flagged')", [taskId]);
   if (!rows.length || rows[0].assigned_to !== req.reviewerUsername) {
     res.status(409).json({ error: "Claim this clip before recording review activity." });
     return;
@@ -419,19 +424,11 @@ async function postReviewAction(req, res, action, text) {
     action === "edit" ? { text: text.slice(0, 2000) }
     : action === "flag" ? { reason: text || "Suspicious audio" }
     : {};
-  if (action === "edit") {
-    await query(
-      `INSERT INTO review_activity (reviewer_username, task_id, event_type, details)
-       VALUES ($1, $2, 'edited', $3::jsonb)
-       ON CONFLICT (reviewer_username, task_id, event_type)
-       DO UPDATE SET details = EXCLUDED.details, created_at = now()`,
-      [req.reviewerUsername, taskId, JSON.stringify(actionDetails)],
-    );
-  }
   const activityEvent =
-    action === "reject" || action === "purge" ? "rejected"
+    action === "edit" ? "edited"
+    : action === "reject" || action === "purge" ? "rejected"
     : action === "flag" ? "flagged"
-    : action === "restore" ? "opened"
+    : action === "restore" ? "restored"
     : "verified";
   await query(
     `INSERT INTO review_activity (reviewer_username, task_id, event_type, details)

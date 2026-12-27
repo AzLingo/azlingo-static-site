@@ -13,7 +13,7 @@ export const listReviewerAccounts = asyncHandler(async (_req, res) => {
     `SELECT a.id, a.username, a.display_name, a.is_active, a.created_at, a.last_login_at,
       (SELECT count(*) FROM review_tasks t WHERE t.assigned_to = a.username) AS assigned_total,
       (SELECT count(*) FROM review_tasks t WHERE t.assigned_to = a.username AND t.state = 'pending') AS assigned_pending,
-      (SELECT count(*) FROM review_activity v WHERE v.reviewer_username = a.username AND v.event_type = 'opened') AS opened_count,
+      (SELECT count(DISTINCT v.task_id) FROM review_activity v WHERE v.reviewer_username = a.username AND v.event_type = 'opened') AS opened_count,
       (SELECT count(*) FROM review_activity v WHERE v.reviewer_username = a.username AND v.event_type = 'listened') AS listened_count,
       (SELECT count(*) FROM review_activity v WHERE v.reviewer_username = a.username AND v.event_type = 'verified') AS verified_count,
       (SELECT count(*) FROM review_activity v WHERE v.reviewer_username = a.username AND v.event_type = 'edited') AS edited_count,
