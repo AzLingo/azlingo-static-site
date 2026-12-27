@@ -807,6 +807,12 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                           <td>{account.rejected_count}</td>
                           <td><code>{formatDateTime24(account.last_activity_at)}</code></td>
                           <td className="review-account-actions">
+                            <Link
+                              href={`/${locale}/review/profile?username=${encodeURIComponent(account.username)}`}
+                              className="review-actor-link"
+                            >
+                              👤 View Profile
+                            </Link>
                             {account.is_active && <button className="review-deactivate" type="button" onClick={() => deactivateAccount(account)}>Deactivate</button>}
                             <button className="review-delete" type="button" onClick={() => deleteAccount(account)}>Delete</button>
                           </td>
@@ -874,11 +880,11 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                               href={`/${locale}/review/profile?username=${encodeURIComponent(row.actor)}`}
                               className="review-actor-link"
                             >
-                              @{row.actor}
+                              👤 {row.actor}
                             </Link>
                           </td>
                           <td><span className="review-status">{row.action}</span></td>
-                          <td><code>{row.voice_id}</code></td>
+                          <td><code title={row.voice_id}>{row.voice_id.split("/").pop() || row.voice_id}</code></td>
                           <td style={{ maxWidth: 320, whiteSpace: "normal" }}>
                             {typeof row.details?.text === "string"
                               ? row.details.text
