@@ -216,6 +216,84 @@ export const releaseReviewTask = asyncHandler(async (req, res) => {
   res.json({ released: true });
 });
 
+export const getReviewProfile = asyncHandler(async (req, res) => {
+  const requested = typeof req.query.username === "string" ? req.query.username.trim().toLowerCase() : "";
+  const targetUser = req.reviewerRole === "admin" && requested ? requested : req.reviewerUsername;
+
+  const { rows: actRows } = await query(
+    `SELECT a.id, a.reviewer_username, a.task_id, a.event_type, a.created_at, a.details,
+            t.video_id, t.clip_path, t.title, t.state AS task_state, t.flag_reason
+     FROM review_activity a
+     LEFT JOIN review_tasks t ON t.task_id = a.task_id
+     WHERE a.reviewer_username = $1
+     ORDER BY a.created_at DESC
+     LIMIT 500`,
+    [targetUser],
+  );
+
+  const clipMeta = new Map();
+  try {
+    const revRes = await engineFetch("/youtube/transcripts/reviewed?limit=1000");
+    if (revRes.ok) {
+      const revJson = await revRes.json();
+      for (const it of Array.isArray(revJson.items) ? revJson.items : []) {
+        clipMeta.set(`${it.video_id}:${it.path}`, it);
+      }
+    }
+  } catch {
+    // Non-fatal: profile still renders DB audit history if engine is temporarily busy
+  }
+
+  const counts = {
+    approved: 0,
+    edited: 0,
+    flagged: 0,
+    rejected: 0,
+    restored: 0,
+    listened: 0,
+    opened: 0,
+  };
+
+  const items = actRows.map((r) => {
+    if (r.event_type === "verified") counts.approved += 1;
+    else if (r.event_type === "edited") counts.edited += 1;
+    else if (r.event_type === "flagged") counts.flagged += 1;
+    else if (r.event_type === "rejected") counts.rejected += 1;
+    else if (r.event_type === "restored") counts.restored += 1;
+    else if (r.event_type === "listened") counts.listened += 1;
+    else if (r.event_type === "opened") counts.opened += 1;
+
+    const idx = r.task_id.indexOf(":");
+    const videoId = r.video_id || (idx > 0 ? r.task_id.slice(0, idx) : r.task_id);
+    const clipPath = r.clip_path || (idx > 0 ? r.task_id.slice(idx + 1) : "");
+    const meta = clipMeta.get(r.task_id);
+
+    return {
+      id: r.id,
+      task_id: r.task_id,
+      video_id: videoId,
+      path: clipPath,
+      title: r.title || meta?.title || videoId,
+      event_type: r.event_type,
+      created_at: r.created_at,
+      details: r.details ?? {},
+      transcript: meta?.transcript ?? r.details?.text ?? null,
+      transcript_status: meta?.transcript_status ?? r.task_state ?? null,
+      flag_reason: r.flag_reason ?? r.details?.reason ?? meta?.flag_reason ?? null,
+      duration_s: meta?.duration_s ?? null,
+    };
+  });
+
+  res.setHeader("Cache-Control", "private, no-store");
+  res.json({
+    status: "ok",
+    viewer_role: req.reviewerRole,
+    username: targetUser,
+    counts,
+    items,
+  });
+});
+
 export const logReviewActivity = asyncHandler(async (req, res) => {
   const { video_id: videoId, path, event_type: eventType } = req.body ?? {};
   if (typeof videoId !== "string" || !videoId || typeof path !== "string" || !path || !["opened", "listened"].includes(eventType)) {

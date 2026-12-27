@@ -4,6 +4,7 @@ import {
   claimReviewTask,
   editTranscript,
   flagTranscript,
+  getReviewProfile,
   historyReview,
   loginReviewer,
   logReviewActivity,
@@ -35,6 +36,7 @@ router.post("/logout", logoutReviewer);
 router.use(requireReviewer);
 router.get("/queue", pendingReview);
 router.get("/history", historyReview);
+router.get("/profile", getReviewProfile);
 router.get("/audio", reviewAudio);
 router.post("/claim", reviewActionLimiter, claimReviewTask);
 router.post("/release", releaseReviewTask);

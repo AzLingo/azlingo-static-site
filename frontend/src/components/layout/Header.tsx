@@ -111,8 +111,11 @@ export default function Header({
     </div>
   ) : session.authenticated ? (
     <div className="flex items-center gap-2.5">
-      <span
-        className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold"
+      <Link
+        href={base + "/review/profile"}
+        onClick={() => setOpen(false)}
+        title={locale === "az" ? "Profil və tarixçə" : "Profile & history"}
+        className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition hover:opacity-85"
         style={{
           borderColor: "var(--color-line)",
           background: "var(--surface)",
@@ -130,7 +133,7 @@ export default function Header({
         >
           {isAdmin ? "Super Admin" : isVolunteer ? "Volunteer" : session.role}
         </span>
-      </span>
+      </Link>
       <button
         type="button"
         onClick={handleSignOut}

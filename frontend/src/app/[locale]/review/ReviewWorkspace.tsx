@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import "./review.css";
 
@@ -111,6 +111,8 @@ async function jsonRequest(path: string, init: RequestInit = {}) {
 
 export default function ReviewWorkspace() {
   const searchParams = useSearchParams();
+  const params = useParams<{ locale?: string }>();
+  const locale = typeof params?.locale === "string" ? params.locale : "az";
   const [checkingSession, setCheckingSession] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
   const [role, setRole] = useState("");
@@ -782,7 +784,14 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                     <tbody>
                       {accounts.map((account) => (
                         <tr key={account.id}>
-                          <td><b>{account.display_name}</b><small>@{account.username}</small></td>
+                          <td>
+                            <b>{account.display_name}</b>
+                            <small>
+                              <a href={`/${locale}/review/profile?username=${encodeURIComponent(account.username)}`} style={{ color: "var(--accent)", textDecoration: "underline" }}>
+                                @{account.username}
+                              </a>
+                            </small>
+                          </td>
                           <td>{account.assigned_total}<small>{account.assigned_pending} pending</small></td>
                           <td>{account.opened_count}</td>
                           <td>{account.listened_count}</td>
