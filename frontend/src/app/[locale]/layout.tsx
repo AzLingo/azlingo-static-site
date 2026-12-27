@@ -33,6 +33,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
+      images: ["/images/brand/studio.webp"],
       title: dict.meta.title,
       description: dict.meta.description,
       url: `https://azlingo.ai${path}`,
@@ -54,11 +55,18 @@ export default async function LocaleLayout({
   const dict = await getDictionary(locale as Locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("az-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`,
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-[var(--color-canvas)]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg"
         >
           {dict.nav.skipToContent}
         </a>

@@ -28,5 +28,5 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale, dict, title } = await resolve(params, "why-us");
-  return <PagePlaceholder dict={dict} locale={locale} title={title} />;
+  return <PagePlaceholder slug="why-us" dict={dict} locale={locale} title={title} />;
 }

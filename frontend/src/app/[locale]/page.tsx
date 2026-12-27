@@ -1,5 +1,6 @@
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, type Locale } from "@/i18n/config";
+import Dashboard from "@/components/sections/Dashboard";
 import Hero from "@/components/sections/Hero";
 import Customers from "@/components/sections/Customers";
 import Features from "@/components/sections/Features";
@@ -23,6 +24,7 @@ export default async function HomePage({
       <Customers dict={dict} />
       <Features dict={dict} />
       <Platform dict={dict} />
+      <Dashboard dict={dict} />
       <HowItWorks dict={dict} />
       <Telegram dict={dict} locale={locale} />
       <Plans dict={dict} locale={locale} />

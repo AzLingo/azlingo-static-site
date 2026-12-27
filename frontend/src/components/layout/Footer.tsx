@@ -5,16 +5,12 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 type FooterLink = { label: string; href: string; external?: boolean };
 
 const LINK_CLASS =
-  "inline-flex min-h-6 items-center transition-colors hover:text-[#20c997]";
+  "inline-flex max-w-full [overflow-wrap:anywhere] min-h-6 items-center transition-colors hover:text-[#facc15]";
 
-const CTA_BUTTON_CLASS =
-  "group/button cursor-pointer inline-flex shrink-0 items-center justify-center bg-clip-padding whitespace-nowrap outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 relative isolate overflow-hidden border border-solid border-[#169A6A] bg-green text-white! shadow-[2px_4px_16px_0px_#0FA36D3D] transition-all ease-in-out duration-300 before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[linear-gradient(179.08deg,#0FA36D_0.79%,#21FFAE_99.21%)] before:opacity-0 before:transition-opacity before:duration-300 before:ease-in-out before:content-[''] hover:border-[#427D68] hover:shadow-[2px_4px_16px_0px_#0FA36D3D] hover:before:opacity-100 h-[42px] gap-2 rounded-[24px] py-[8px] text-[16px] leading-[150%] font-medium w-full px-6 sm:w-auto";
+const CTA_BUTTON_CLASS = "action primary";
 
 const SOCIAL_LINK_CLASS =
-  "inline-flex size-6 shrink-0 items-center justify-center rounded-sm transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20c997]";
-
-const STORE_LINK_CLASS =
-  "relative flex min-w-0 flex-1 items-center justify-center rounded-[6px] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#20c997]";
+  "inline-flex size-6 shrink-0 items-center justify-center rounded-sm transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#facc15]";
 
 export default function Footer({
   dict,
@@ -100,7 +96,7 @@ export default function Footer({
   }
 
   return (
-    <footer className="mt-20 overflow-hidden rounded-t-[30px] bg-[#080808] text-[#f7f7f7] md:rounded-t-[40px]">
+    <footer className="mt-20 overflow-hidden site-footer">
       {/* Top CTA banner */}
       <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 md:px-12 pt-6 sm:pt-10">
         <div className="flex flex-col items-start justify-between gap-5 rounded-[12px] border border-[#1c1e20] bg-[#121416] px-5 py-6 sm:flex-row sm:items-center sm:px-6">
@@ -143,16 +139,7 @@ export default function Footer({
           {/* Brand */}
           <div className="col-span-2 flex flex-col sm:col-span-4 xl:col-span-1">
             <Link href={base} aria-label="AzLingo home" className="w-fit">
-              <span className="flex h-[39px] w-[138px] items-center gap-2" aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/logo-azlingo.png"
-                  alt="AzLingo"
-                  width={40}
-                  height={52}
-                  className="h-[52px] w-[40px] shrink-0 -translate-y-1 object-contain"
-                />
-              </span>
+              <span className="wordmark"><span className="brand-mark"/>AzLingo</span>
             </Link>
             <p className="mt-4 text-[14px] font-normal leading-[1.5] text-[#e0e0e0] md:text-[16px]">
               {dict.footer.tagline1}
@@ -185,46 +172,9 @@ export default function Footer({
               ))}
             </div>
 
-            {/* Store badges */}
-            <div className="mt-8 flex w-[360px] max-w-full gap-3 xl:mt-auto xl:pt-10">
-              <a
-                href="https://play.google.com/store/search?q=AzLingo&c=apps"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Google Play"
-                title="Google Play"
-                className={STORE_LINK_CLASS}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/footer/google-play-badge.png"
-                  alt="Google Play"
-                  loading="lazy"
-                  width={2048}
-                  height={721}
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-              </a>
-              <a
-                href="https://apps.apple.com/us/search?term=azlingo"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="App Store"
-                title="App Store"
-                className={STORE_LINK_CLASS}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/footer/app-store-badge.png"
-                  alt="App Store"
-                  loading="lazy"
-                  width={2048}
-                  height={721}
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-              </a>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a className="action secondary" href="https://t.me/azlingobot">Telegram Bot</a>
+              <a className="action secondary" href="https://api.azlingo.ai">Developer API</a>
             </div>
           </div>
 
@@ -234,7 +184,7 @@ export default function Footer({
               <h3 className="mb-3 text-[14px] font-semibold leading-[150%] md:text-[16px]">
                 {col.title}
               </h3>
-              <ul className="space-y-2 text-[14px] font-normal md:text-[16px] xl:whitespace-nowrap leading-[150%] tracking-normal text-[#e0e0e0]">
+              <ul className="space-y-2 text-[14px] font-normal md:text-[16px]  leading-[150%] tracking-normal text-[#e0e0e0]">
                 {col.links.map((link) => (
                   <li key={link.label + link.href}>
                     {renderFooterLink(link)}

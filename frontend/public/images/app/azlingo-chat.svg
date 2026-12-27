@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="600" viewBox="0 0 300 600">
+ <title>AzLingo · Telegram</title>
+ <defs>
+  <linearGradient id="metal" x2=".9" y2=".5"><stop stop-color="#535656"/><stop offset=".14" stop-color="#f0efea"/><stop offset=".39" stop-color="#727571"/><stop offset=".85" stop-color="#dadbd7"/><stop offset="1" stop-color="#565652"/></linearGradient>
+  <linearGradient id="chat" x2=".8" y2="1"><stop stop-color="#ffedbc"/><stop offset="1" stop-color="#f6d377"/></linearGradient>
+  <pattern id="pattern" width="72" height="68" patternUnits="userSpaceOnUse" fill="none" stroke="#604821" stroke-opacity=".14" stroke-linejoin="round">
+   <path d="M4 15l19-8-5 17-6-6 6-7-9 6zM42 48v5m4-9v13m4-16v18m4-13v9m4-6v3"/>
+   <circle cx="54" cy="14" r="4"/><path d="M14 44q-9-5-9 4l9 9 9-9q0-9-9-4Z"/>
+  </pattern>
+  <clipPath id="screen"><rect x="13" y="12" width="274" height="576" rx="39"/></clipPath>
+ </defs>
+ <path d="M3 107v24m0 21v42m0 14v42m294-70v68" stroke="#56585b" stroke-width="5" stroke-linecap="round"/>
+ <rect x="3" y="2" width="294" height="596" rx="49" fill="url(#metal)" stroke="#585954"/>
+ <rect x="6" y="5" width="288" height="590" rx="46" fill="#101112" stroke="#292927"/>
+ <g clip-path="url(#screen)" font-family="Arial, sans-serif" fill="#13232b" font-size="14">
+  <rect width="300" height="600" fill="url(#chat)"/>
+  <rect width="300" height="600" fill="url(#pattern)"/>
+  <path fill="#f7fbfb" d="M0 0h300v98H0zM0 522h300v78H0z"/>
+  <text x="40" y="36" font-weight="bold" font-size="12">9:41</text>
+  <rect x="108" y="19" width="84" height="24" rx="12" fill="#060606"/>
+  <circle cx="179" cy="31" r="4" fill="#151c29"/>
+  <path d="M210 35v-3m3 3v-5m3 5v-7m3 7v-9M227 30q5-5 10 0m-8 2q3-3 6 0m-4 2h2" stroke="#101419" fill="none" stroke-width="2"/>
+  <rect x="242" y="27" width="17" height="8" rx="2" fill="none" stroke="#667"/>
+  <path d="M244 31h13m3 0h1" stroke="#13232b" stroke-width="5"/>
+  <path d="M37 64l-8 8 8 8" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <text x="150" y="70" text-anchor="middle" font-weight="bold" font-size="16">AzLingo</text>
+  <text x="150" y="86" text-anchor="middle" font-size="12" fill="#64727a">bot</text>
+  <circle cx="257" cy="72" r="17" fill="#f59e0b"/>
+  <path d="M249 70v4m4-8v12m4-16v20m4-15v10m4-7v4" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="176" y="121" width="98" height="36" rx="14" fill="#ffe99e"/>
+  <text x="188" y="144">/start</text>
+  <rect x="24" y="170" width="210" height="78" rx="15" fill="white"/>
+  <text x="37" y="192" fill="#b66a06" font-weight="bold">AzLingo</text>
+  <text x="37" y="215">Salam! Səsləndirmək üçün<tspan x="37" dy="18">mətni göndərin.</tspan></text>
+  <rect x="64" y="265" width="210" height="72" rx="14" fill="#ffe99e"/>
+  <text x="77" y="288">Hörmətli müştəri, ödənişiniz<tspan x="77" dy="18">uğurla tamamlandı.</tspan></text>
+  <rect x="24" y="354" width="219" height="117" rx="16" fill="white"/>
+  <text x="37" y="378" fill="#b66a06" font-weight="bold">AzLingo</text>
+  <circle cx="59" cy="416" r="22" fill="#ca8005"/>
+  <path d="M54 406l15 10-15 10z" fill="white"/>
+  <path d="M93 410v4m4-9v14m4-17v20m4-16v12m4-9v5m4-13v22m4-26v30m4-21v12m4-8v4m4-9v14m4-11v8m4-13v18m4-24v30m4-24v18m4-13v8m4-6v4m4-10v16m4-21v26m4-19v12m4-9v6m4-13v20m4-23v26m4-18v10m4-6v2m4-5v8m4-12v16m4-20v24m4-16v8m4-7v6m4-9v12m4-8v4m4-7v10m4-6v2" stroke="#facc15" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#617a79" font-size="11"><text x="228" y="145">9:40 ✓✓</text><text x="228" y="326">9:41 ✓✓</text><text x="93" y="443">00:04 · WAV</text><text x="205" y="460">9:41</text></g>
+  <rect x="52" y="530" width="194" height="32" rx="16" fill="white" stroke="#ccd6d9"/>
+  <text x="66" y="551" fill="#879399">Mesaj</text>
+  <g fill="none" stroke="#6e8088" stroke-width="2" stroke-linecap="round"><path d="M40 542l-9 10q-6 4-5-4l12-13q9-4 6 6l-12 14q-7 5-10-2"/><rect x="258" y="535" width="8" height="15" rx="4"/><path d="M254 546a8 8 0 0016 0m-8 8v5"/></g>
+  <rect x="101" y="578" width="98" height="4" rx="2" fill="#121317"/>
+ </g>
+</svg>

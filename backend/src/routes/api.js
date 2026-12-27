@@ -6,13 +6,17 @@ import {
   listDemoRequests,
   subscribe,
   health,
+  synthesizeDemo,
 } from "../controllers/api.js";
-import { formLimiter } from "../middleware/rateLimit.js";
+import { formLimiter, speechDemoLimiter } from "../middleware/rateLimit.js";
+import reviewRoutes from "./review.js";
 
 const router = Router();
 
 // Health
 router.get("/health", health);
+router.post("/speech/tts", speechDemoLimiter, synthesizeDemo);
+router.use("/review", reviewRoutes);
 
 // Contact form
 router.post("/contact", formLimiter, createContact);

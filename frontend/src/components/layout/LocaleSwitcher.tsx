@@ -42,7 +42,7 @@ export default function LocaleSwitcher({
         aria-label={`${dict.locale.switch} (${dict.locale.name})`}
         title={dict.locale.switch}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 text-dark hover:text-dark/60 transition-colors duration-200 cursor-pointer select-none"
+        className="flex min-h-10 items-center gap-1 text-[var(--ink)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer select-none"
       >
         <svg
           width="20"
@@ -86,7 +86,7 @@ export default function LocaleSwitcher({
       {open && (
         <ul
           role="listbox"
-          className="absolute right-0 top-[calc(100%+8px)] z-50 w-40 overflow-hidden rounded-xl border border-[var(--color-line)] bg-white py-1 shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
+          className="absolute right-0 top-[calc(100%+8px)] z-50 w-40 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--surface)] py-1 shadow-[0_12px_32px_rgba(0,0,0,0.12)]"
         >
           {locales.map((l) => (
             <li key={l} role="option" aria-selected={l === locale}>
@@ -95,8 +95,8 @@ export default function LocaleSwitcher({
                 onClick={() => switchTo(l)}
                 className={`flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-[var(--color-canvas)] ${
                   l === locale
-                    ? "font-semibold text-[var(--color-brand-primary)]"
-                    : "text-[var(--color-ink-soft)]"
+                    ? "font-semibold text-[var(--accent)]"
+                    : "text-[var(--ink)]"
                 }`}
               >
                 <span>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale } from "@/i18n/config";
 import { getPageTitle } from "@/i18n/page-titles";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import Plans from "@/components/sections/Plans";
 
 async function resolve(params: Promise<{ locale: string }>, slug: string) {
   const { locale } = await params;
@@ -28,5 +28,5 @@ export default async function Page({
   params: Promise<{ locale: string }>;
 }) {
   const { locale, dict, title } = await resolve(params, "pricing");
-  return <PagePlaceholder dict={dict} locale={locale} title={title} />;
+  return <main><h1 className="sr-only">{title}</h1><Plans dict={dict} locale={locale}/></main>;
 }

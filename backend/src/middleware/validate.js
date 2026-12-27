@@ -42,6 +42,11 @@ export const newsletterSchema = z.object({
   locale,
 });
 
+export const speechTtsSchema = z.object({
+  text: z.string().trim().min(1).max(500),
+  profile_key: z.enum(["default_female", "default_male"]).default("default_female"),
+}).strict();
+
 /** Validate req.body against a zod schema, throwing an HttpError on failure. */
 export function validate(schema, data) {
   const result = schema.safeParse(data);

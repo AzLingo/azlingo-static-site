@@ -4,11 +4,8 @@ import { useState } from "react";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import Reveal from "@/components/ui/Reveal";
 
-const CARD_CLASS =
-  "relative flex h-full w-full cursor-pointer gap-[12px] rounded-[24px] border-t-[0.4px] border-r-[0.4px] border-b-[0.6px] border-l-[0.6px] border-solid border-[#0FA36D]/80 px-[24px] py-[26px] font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FA36D] focus-visible:ring-offset-2 bg-[#EEF3F194]";
-
 const ICON_CLASS =
-  "bg-[#F7F7F7] px-3 py-1 rounded-full w-[72px] h-[72px] items-center flex justify-center align-center border-[1.45px] border-[#E8E8E8]";
+  "bg-[var(--surface)] px-3 py-1 rounded-full size-12 sm:size-16 items-center flex justify-center align-center border-[1.45px] border-[var(--color-line)]";
 
 const STEP_ICONS = [
   <svg
@@ -18,7 +15,7 @@ const STEP_ICONS = [
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#0FA36D"
+    stroke="#d97706"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -35,7 +32,7 @@ const STEP_ICONS = [
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#0FA36D"
+    stroke="#d97706"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -53,7 +50,7 @@ const STEP_ICONS = [
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#0FA36D"
+    stroke="#d97706"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -71,7 +68,7 @@ const STEP_ICONS = [
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#0FA36D"
+    stroke="#d97706"
     strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -88,103 +85,62 @@ const STEP_ICONS = [
 ];
 
 const OVERLAY_BASE =
-  "absolute inset-0 flex items-center justify-center p-8 transition-all duration-500 ease-out";
+  "absolute inset-0 flex items-center justify-center p-2 transition-all duration-500 ease-out";
 
 export default function HowItWorks({ dict }: { dict: Dictionary }) {
   const d = dict.howItWorks;
-  const words = d.title.split(" ");
-  const [active, setActive] = useState(-1);
+
+  const [active, setActive] = useState(0);
 
   return (
-    <section className="py-10 sm:py-10 lg:py-16" aria-labelledby="dashboard-stats-title">
-      <div className="container mx-auto">
-        <h2
-          id="dashboard-stats-title"
-          className="mx-auto mb-10 justify-center text-center text-[32px] font-medium"
-          style={{ display: "flex", flexWrap: "wrap" }}
-        >
-          <span className="sr-only">{d.title}</span>
-          {words.map((w, i) => (
-            <span
-              key={`${w}-${i}`}
-              aria-hidden="true"
-              className="az-word-reveal"
-              style={{ animationDelay: `${i * 70}ms` }}
-            >
-              {w}
-              {i < words.length - 1 ? "\u00A0" : null}
-            </span>
-          ))}
+    <section className="block-space" aria-labelledby="dashboard-stats-title">
+      <div className="frame">
+        <h2 id="dashboard-stats-title" className="mb-10 text-center">
+          {d.title}
         </h2>
-
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-[48px]">
+        <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-[48px]">
           {/* Step cards */}
-          <div className="flex h-auto w-full flex-col gap-[20px] lg:h-[630px] lg:w-[602px]">
+          <div className="flex h-auto w-full flex-col gap-[20px] lg:w-[52%] xl:w-[602px]">
             {d.steps.map((step, i) => (
-              <Reveal key={step.title} className={CARD_CLASS}>
-                <div
-                  tabIndex={0}
-                  className="flex h-full w-full gap-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FA36D] focus-visible:ring-offset-2"
+              <Reveal key={step.title} className="w-full">
+                <button
+                  type="button"
+                  aria-pressed={active === i}
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-3xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 sm:p-6 ${active === i ? "border-amber-500 bg-[var(--tint)]" : "border-[var(--color-line)] bg-[var(--surface)]"}`}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
+                  onClick={() => setActive(i)}
                 >
-                  <div className="">
-                    <div className={ICON_CLASS}>{STEP_ICONS[i]}</div>
-                  </div>
-                  <div>
-                    <p className="text-[22px] text-[#080808]">{step.title}</p>
-                    <p className="mt-[3px] text-[14px] text-[#858585]">{step.text}</p>
-                  </div>
-                </div>
+                  <span className={ICON_CLASS + " shrink-0"}>
+                    {STEP_ICONS[i]}
+                  </span>
+                  <span>
+                    <span className="block text-lg font-medium sm:text-xl">
+                      {step.title}
+                    </span>
+                    <span className="mt-1 block text-sm text-[var(--muted)]">
+                      {step.text}
+                    </span>
+                  </span>
+                </button>
               </Reveal>
             ))}
           </div>
 
-          {/* Dashboard visual with per-step overlays */}
-          <Reveal className="hidden flex-1 lg:flex">
-            <div className="relative h-[630px] w-full overflow-hidden rounded-[32px]">
-              <div className={`${OVERLAY_BASE} scale-100 opacity-100`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/dashboard/dashboard.png"
-                  alt={d.dashboardAlt}
-                  className="h-full w-auto max-w-full object-contain"
-                />
-              </div>
+          <Reveal className="flex w-full items-center lg:flex-1">
+            <div className="relative aspect-[600/490] w-full overflow-hidden rounded-[32px] bg-[var(--raised)]">
               {d.steps.map((step, i) => (
                 <div
-                  key={step.image}
-                  className={`${OVERLAY_BASE} ${
-                    active === i ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
-                  }`}
+                  key={step.title}
+                  aria-hidden={active !== i}
+                  className={`${OVERLAY_BASE} ${active === i ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
                 >
-                  {i === 3 ? (
-                    <div className="relative w-full">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={step.image}
-                        alt={step.title}
-                        className="h-auto w-full object-contain"
-                      />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/images/dashboard/dashboard-stats-5.png"
-                        alt=""
-                        className={`absolute -right-4 -bottom-10 h-auto w-[36%] transition-transform delay-150 duration-500 ${
-                          active === i ? "translate-y-0" : "translate-y-4"
-                        }`}
-                      />
-                    </div>
-                  ) : (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      className={
-                        i === 0 ? "h-full w-auto max-w-full object-contain" : "h-auto w-full object-contain"
-                      }
-                    />
-                  )}
+                  <img
+                    src={`/images/voice/step-${i}.svg`}
+                    alt={step.title}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
               ))}
             </div>

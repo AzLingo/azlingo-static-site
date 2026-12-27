@@ -84,6 +84,58 @@ curl -X POST http://localhost:4000/api/contact \
 All POST endpoints validate with **zod** and are rate-limited
 (10 requests / 15 min per IP for forms).
 
+## Speech engine connection
+
+The voice demo sends text to the website backend at `POST /api/speech/tts`.
+The Express backend then calls the private AzLingo FastAPI engine at `/tts`.
+The browser never receives the engine API key. Speech demo requests are limited
+to 12 per IP per 15 minutes, and demo text is limited to 500 characters.
+
+Set these values in `backend/.env`:
+
+```dotenv
+AZLINGO_ENGINE_URL=http://127.0.0.1:5001
+AZLINGO_ENGINE_API_KEY=your-engine-api-key
+```
+
+Set the Express API address in `frontend/.env.local` (copy the example file):
+
+```dotenv
+NEXT_PUBLIC_API_BASE_URL=http://localhost:4000
+```
+
+For production, set it to the public HTTPS address of the Express API and set
+`CORS_ORIGINS` in `backend/.env` to the website's exact origin.
+
+For a remote deployment, set `AZLINGO_ENGINE_URL` to a private network address
+that only the backend can reach. Do not expose the engine admin secret or put
+either secret in a `NEXT_PUBLIC_*` variable. The demo requires an active engine
+API key in `AZLINGO_ENGINE_API_KEY`; keep `API_KEY_REQUIRED=true` on the engine.
+Issue a limited API key through the engine's admin API before enabling the demo.
+
+## Private transcript review
+
+Open `/az/review` (or `/en/review`) on the website. The backend uses a signed,
+eight-hour, HTTP-only reviewer session and forwards authenticated requests to
+the engine with `ADMIN_API_SECRET`. Reviewers can listen to a pending clip,
+edit its transcript and approve it, approve unchanged, or reject it. Decisions
+are also recorded in the website database audit log. The admin sees each
+volunteer's assigned, opened, fully listened, verified, edited, and rejected
+counts. Opening a clip claims it for one reviewer; playback reaching the end
+counts as listened.
+
+Configure `ADMIN_API_SECRET`, `REVIEWER_USERNAME`, `REVIEWER_PASSWORD`, and a
+random `REVIEW_SESSION_SECRET` of at least 32 characters in `backend/.env`.
+Use the same admin secret in the engine's environment. Keep the reviewer
+credentials and both secrets private; use HTTPS in production. The
+environment-configured account is the admin. The admin can create separate
+volunteer accounts in the review page; each account gets a one-time temporary
+password to share with that volunteer.
+
+The initial page reads the engine's existing YouTube transcript review queue.
+The Kaggle female-voice dataset is not imported into that queue yet, so it will
+not appear on this page until a dataset import step is added.
+
 ## Internationalization
 
 Three locales, URL-prefixed: `/az` (default), `/en`, `/ru`.

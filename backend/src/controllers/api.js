@@ -5,6 +5,7 @@ import {
   contactSchema,
   demoSchema,
   newsletterSchema,
+  speechTtsSchema,
 } from "../middleware/validate.js";
 
 /** POST /api/contact — store a contact form submission. */
@@ -117,4 +118,41 @@ export const health = asyncHandler(async (req, res) => {
     uptime: Math.round(process.uptime()),
     time: new Date().toISOString(),
   });
+});
+
+/** POST /api/speech/tts — server-side proxy to the private speech engine. */
+export const synthesizeDemo = asyncHandler(async (req, res) => {
+  const data = validate(speechTtsSchema, req.body);
+  const baseUrl = (process.env.AZLINGO_ENGINE_URL ?? "").trim().replace(/\/$/, "");
+  const apiKey = (process.env.AZLINGO_ENGINE_API_KEY ?? "").trim();
+  if (!baseUrl || !apiKey) {
+    res.status(503).json({ error: "Speech demo is not configured yet." });
+    return;
+  }
+
+  let upstream;
+  try {
+    upstream = await fetch(`${baseUrl}/tts`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": apiKey },
+      body: JSON.stringify({ text: data.text, profile_key: data.profile_key }),
+      signal: AbortSignal.timeout(90_000),
+    });
+  } catch {
+    res.status(502).json({ error: "Speech engine is currently unavailable." });
+    return;
+  }
+
+  if (!upstream.ok) {
+    res.status(upstream.status === 429 ? 429 : 502).json({
+      error: upstream.status === 429 ? "Speech demo limit reached." : "Speech engine could not process this request.",
+    });
+    return;
+  }
+  const result = await upstream.json();
+  if (!result.audio_base64) {
+    res.status(502).json({ error: "Speech engine returned no audio." });
+    return;
+  }
+  res.json({ audio_base64: result.audio_base64, mime: result.mime ?? "audio/wav", engine: result.engine });
 });

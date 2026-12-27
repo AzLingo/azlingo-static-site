@@ -16,26 +16,26 @@ export const metadata: Metadata = {
   ],
   robots: { index: true, follow: true },
   icons: {
-    icon: [{ url: "/favicon.ico" }],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/images/brand/dark.png" }],
+    apple: [{ url: "/images/brand/dark.png", sizes: "1024x1024", type: "image/png" }],
   },
   manifest: "/manifest.json",
   openGraph: {
     type: "website",
     siteName: "AzLingo",
-    images: [{ url: "/og/azlingo-og.png", width: 1200, height: 630 }],
+    images: [{ url: "/images/brand/studio.webp", width: 1440, height: 960 }],
     locale: "az_AZ",
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/og/azlingo-og.png"],
+    images: ["/images/brand/studio.webp"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0fa36d",
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({

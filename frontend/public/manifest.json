@@ -4,20 +4,20 @@
   "description": "Azerbaijani STT, TTS, VoiceGuard and on-premise speech AI platform.",
   "icons": [
     {
-      "src": "/icon1.png",
-      "sizes": "192x192",
+      "src": "/images/brand/dark.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/logo-azlingo.png",
-      "sizes": "640x640",
+      "src": "/images/brand/light.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     }
   ],
-  "theme_color": "#0fa36d",
-  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "background_color": "#0a0a0a",
   "start_url": "/az",
   "display": "standalone"
 }
