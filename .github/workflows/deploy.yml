@@ -1,0 +1,37 @@
+name: Deploy AzLingo Web
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check backend & build frontend
+        run: |
+          cd backend && npm ci && node --check src/server.js
+          cd ../frontend && npm ci && NEXT_PUBLIC_API_BASE_URL="" npm run build
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H ${{ secrets.SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Sync to myserver & restart
+        run: |
+          rsync -az --delete --exclude 'node_modules' --exclude '.env' -e "ssh -i ~/.ssh/id_deploy" \
+            ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:~/azlingo-static-site/
+          ssh -i ~/.ssh/id_deploy ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} "
+            cd ~/azlingo-static-site/backend && npm ci --omit=dev --silent && npm run migrate &&
+            cd ../frontend && npm ci --omit=dev --silent &&
+            sudo systemctl restart azlingo-backend azlingo-frontend
+          "

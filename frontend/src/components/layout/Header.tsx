@@ -128,7 +128,7 @@ export default function Header({
         />
         <span>{session.username}</span>
         <span
-          className="rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider"
+          className="hidden sm:inline rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider"
           style={{ background: "var(--tint)", color: "var(--accent)" }}
         >
           {isAdmin ? "Super Admin" : isVolunteer ? "Volunteer" : session.role}
