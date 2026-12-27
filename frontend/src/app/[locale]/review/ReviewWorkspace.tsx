@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams, useParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import "./review.css";
@@ -17,6 +18,8 @@ is_locked_by_other?: boolean;
   flag_reason?: string | null;
   flagged_by?: string | null;
   review_state?: string | null;
+  assigned_to?: string | null;
+  completed_at?: string | null;
   verified_at?: string | null;
   trashed_at?: string | null;
   trash_expires_at?: string | null;
@@ -786,10 +789,13 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                         <tr key={account.id}>
                           <td>
                             <b>{account.display_name}</b>
-                            <small>
-                              <a href={`/${locale}/review/profile?username=${encodeURIComponent(account.username)}`} style={{ color: "var(--accent)", textDecoration: "underline" }}>
-                                @{account.username}
-                              </a>
+                            <small style={{ marginTop: 4, display: "block" }}>
+                              <Link
+                                href={`/${locale}/review/profile?username=${encodeURIComponent(account.username)}`}
+                                className="review-actor-link"
+                              >
+                                @{account.username} →
+                              </Link>
                             </small>
                           </td>
                           <td>{account.assigned_total}<small>{account.assigned_pending} pending</small></td>
@@ -863,10 +869,25 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                       {activityRows.map((row) => (
                         <tr key={row.id}>
                           <td><code>{formatDateTime24(row.created_at)}</code></td>
-                          <td><b>{row.actor}</b></td>
+                          <td>
+                            <Link
+                              href={`/${locale}/review/profile?username=${encodeURIComponent(row.actor)}`}
+                              className="review-actor-link"
+                            >
+                              @{row.actor}
+                            </Link>
+                          </td>
                           <td><span className="review-status">{row.action}</span></td>
                           <td><code>{row.voice_id}</code></td>
-                          <td>{row.details ? JSON.stringify(row.details) : "—"}</td>
+                          <td style={{ maxWidth: 320, whiteSpace: "normal" }}>
+                            {typeof row.details?.text === "string"
+                              ? row.details.text
+                              : typeof row.details?.reason === "string"
+                              ? `Flag: ${row.details.reason}`
+                              : row.details
+                              ? JSON.stringify(row.details)
+                              : "—"}
+                          </td>
                         </tr>
                       ))}
                       {activityRows.length === 0 && <tr><td colSpan={5} className="review-no-accounts">No matching activity records yet.</td></tr>}
@@ -926,6 +947,25 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                       <h2>{current.title || "Azerbaijani recording"}</h2>
                       <p>
                         {current.video_id} · {current.speaker_gender || "Speaker not labeled"}
+                        {current.assigned_to && (
+                          <>
+                            {" · "}
+                            <span>
+                              Checked by{" "}
+                              {role === "admin" ? (
+                                <Link
+                                  href={`/${locale}/review/profile?username=${encodeURIComponent(current.assigned_to)}`}
+                                  className="review-actor-link"
+                                >
+                                  @{current.assigned_to}
+                                </Link>
+                              ) : (
+                                <b>@{current.assigned_to}</b>
+                              )}
+                              {current.completed_at ? ` · ${formatDateTime24(current.completed_at)}` : ""}
+                            </span>
+                          </>
+                        )}
                         {current.flag_reason ? ` · Flag: ${current.flag_reason}` : ""}
                         {current.trash_expires_at ? ` · Auto-deletes: ${formatDateTime24(current.trash_expires_at)}` : ""}
                       </p>

@@ -406,16 +406,27 @@ async function postReviewAction(req, res, action, text) {
   await query(
     `UPDATE review_tasks
      SET state = $2,
+         assigned_to = $4,
          flag_reason = CASE WHEN $2 = 'flagged' THEN $3 ELSE NULL END,
          trashed_at = CASE WHEN $2 = 'trashed' THEN now() ELSE NULL END,
          trash_expires_at = CASE WHEN $2 = 'trashed' THEN now() + interval '7 days' ELSE NULL END,
-         completed_at = CASE WHEN $2 IN ('approved', 'rejected') THEN now() ELSE NULL END,
+         completed_at = CASE WHEN $2 IN ('approved', 'rejected', 'flagged', 'trashed') THEN now() ELSE NULL END,
          updated_at = now()
      WHERE task_id = $1`,
-    [taskId, state, action === "flag" ? (text || "Suspicious audio") : null],
+    [taskId, state, action === "flag" ? (text || "Suspicious audio") : null, req.reviewerUsername],
   );
+  const actionDetails =
+    action === "edit" ? { text: text.slice(0, 2000) }
+    : action === "flag" ? { reason: text || "Suspicious audio" }
+    : {};
   if (action === "edit") {
-    await query("INSERT INTO review_activity (reviewer_username, task_id, event_type) VALUES ($1, $2, 'edited') ON CONFLICT DO NOTHING", [req.reviewerUsername, taskId]);
+    await query(
+      `INSERT INTO review_activity (reviewer_username, task_id, event_type, details)
+       VALUES ($1, $2, 'edited', $3::jsonb)
+       ON CONFLICT (reviewer_username, task_id, event_type)
+       DO UPDATE SET details = EXCLUDED.details, created_at = now()`,
+      [req.reviewerUsername, taskId, JSON.stringify(actionDetails)],
+    );
   }
   const activityEvent =
     action === "reject" || action === "purge" ? "rejected"
@@ -423,10 +434,22 @@ async function postReviewAction(req, res, action, text) {
     : action === "restore" ? "opened"
     : "verified";
   await query(
-    "INSERT INTO review_activity (reviewer_username, task_id, event_type) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING",
-    [req.reviewerUsername, taskId, activityEvent],
+    `INSERT INTO review_activity (reviewer_username, task_id, event_type, details)
+     VALUES ($1, $2, $3, $4::jsonb)
+     ON CONFLICT (reviewer_username, task_id, event_type)
+     DO UPDATE SET details = EXCLUDED.details, created_at = now()`,
+    [req.reviewerUsername, taskId, activityEvent, JSON.stringify(actionDetails)],
   );
-  await writeAudit(req.reviewerUsername, action, body, action === "edit" ? { edited: true, text_length: text.length } : action === "flag" ? { reason: text } : {});
+  await writeAudit(
+    req.reviewerUsername,
+    action,
+    body,
+    action === "edit"
+      ? { edited: true, text: text.slice(0, 1000) }
+      : action === "flag"
+      ? { reason: text }
+      : {},
+  );
   res.json(result);
 }
 

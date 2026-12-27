@@ -215,7 +215,16 @@ export default function ProfileView() {
                           <small>{item.path.split("/").pop()}</small>
                         </td>
                         <td style={{ maxWidth: 420, whiteSpace: "normal" }}>
-                          {item.transcript ? <div>{item.transcript}</div> : <span style={{ opacity: 0.6 }}>—</span>}
+                          {typeof item.details?.text === "string" && item.details.text ? (
+                            <div>
+                              <small style={{ color: "var(--accent)", fontWeight: 600, display: "block" }}>Written / Edited:</small>
+                              <div>{item.details.text}</div>
+                            </div>
+                          ) : item.transcript ? (
+                            <div>{item.transcript}</div>
+                          ) : (
+                            <span style={{ opacity: 0.6 }}>—</span>
+                          )}
                           {item.flag_reason && (
                             <small style={{ color: "#f59e0b", display: "block", marginTop: 4 }}>
                               Flag: {item.flag_reason}
