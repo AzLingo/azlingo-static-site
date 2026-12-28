@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 import { locales, isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+const onest = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  display: "swap",
+  variable: "--font-onest",
+});
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -55,7 +62,7 @@ export default async function LocaleLayout({
   const dict = await getDictionary(locale as Locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={onest.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

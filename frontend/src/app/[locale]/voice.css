@@ -1,4 +1,4 @@
-.voice{color:var(--ink);background:var(--canvas);font:16px/1.6 Poppins,Arial,sans-serif;overflow-wrap:anywhere}
+.voice{color:var(--ink);background:var(--canvas);font:16px/1.6 var(--font-sans);overflow-wrap:anywhere}
 .voice .wrap{width:min(1170px,90%);margin:auto}
 .voice :is(header .wrap,nav,footer,.brand,.actions,.targets,.last,.status,.controls){display:flex;align-items:center;gap:24px}
 .voice header .wrap{padding:19px 0;font-size:14px;font-weight:500}
@@ -13,7 +13,7 @@
 .voice .btn:hover{background:#14566a;color:white}
 .voice .sky{background:radial-gradient(circle at 76% 50%,#a4e9de,transparent 34%),linear-gradient(115deg,#f9fbff,#eaf5fa);overflow:hidden}
 .voice .hero{display:grid;grid-template-columns:54% 46%;align-items:center;padding:66px 0}
-.voice small{font:bold 12px Arial;letter-spacing:1.5px}
+.voice small{font:700 12px var(--font-sans);letter-spacing:1.5px}
 .voice h1{font-size:clamp(42px,4.45vw,68px);line-height:1.13;font-weight:600;letter-spacing:-.055em;margin:22px 0}
 .voice p{color:var(--muted);max-width:55ch;font-size:17px;line-height:1.8;margin:18px 0 32px}
 .voice .actions{gap:12px;flex-wrap:wrap}
@@ -21,7 +21,7 @@
 .voice .scene:before{content:"";position:absolute;width:880px;height:880px;background:repeating-radial-gradient(circle,#d9770640 0 1px,transparent 2px 57px);mask-image:radial-gradient(black 38%,transparent 70%)}
 .voice .phone{position:relative;transform:rotate(6deg);background:radial-gradient(ellipse at 20% 15%,#604617,#222 55%,#101010);width:246px;height:504px;border:6px solid #080b13;border-radius:44px;box-shadow:0 0 0 2px #9eadb5,0 0 0 4px #3c4656,6px 3px 0 3px #839095,16px 32px 48px #102c4855;color:white;text-align:center;font-size:14px}
 .voice .island{position:absolute;top:7px;left:50%;transform:translateX(-50%);background:black;border-radius:20px;width:77px;height:22px}
-.voice .status{justify-content:space-between;padding:10px 20px;font:bold 11px Arial}
+.voice .status{justify-content:space-between;padding:10px 20px;font:700 11px var(--font-sans)}
 .voice .phone .bars{margin:34px auto 13px;color:#facc15;background:#ffffff16;border:1px solid #ffffff32;border-radius:50%;width:72px;height:72px;padding:15px}
 .voice strong{display:block;font-size:23px;font-weight:500}
 .voice .wave{height:56px;margin:23px auto;color:#facc15;gap:2px}
