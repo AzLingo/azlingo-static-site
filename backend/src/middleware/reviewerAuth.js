@@ -88,9 +88,23 @@ export async function authenticateReviewer(username, password) {
   return { username: account.username, role: "reviewer" };
 }
 
-export function requireReviewer(req, res, next) {
+export async function requireReviewer(req, res, next) {
   const session = currentReviewer(req);
   if (!session) return res.status(401).json({ error: "Sign in to access transcript review." });
+  if (session.role === "reviewer") {
+    try {
+      const { rows } = await query(
+        "SELECT is_active FROM reviewer_accounts WHERE username = $1 LIMIT 1",
+        [session.username],
+      );
+      if (!rows[0]?.is_active) {
+        res.setHeader("Set-Cookie", clearedReviewerSessionCookie());
+        return res.status(401).json({ error: "Your reviewer account has been deactivated." });
+      }
+    } catch (err) {
+      return next(err);
+    }
+  }
   req.reviewerUsername = session.username;
   req.reviewerRole = session.role;
   next();

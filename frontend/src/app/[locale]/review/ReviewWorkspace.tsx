@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams, useParams } from "next/navigation";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import "./review.css";
 
 type ReviewItem = {
@@ -141,6 +141,7 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
   const [showFlagInput, setShowFlagInput] = useState(false);
   const [flagReason, setFlagReason] = useState("");
   const [audioUrl, setAudioUrl] = useState("");
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const [audioLoading, setAudioLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
@@ -353,6 +354,42 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
   }, [currentKey]);
 
   useEffect(() => () => { if (audioUrl) URL.revokeObjectURL(audioUrl); }, [audioUrl]);
+
+  useEffect(() => {
+    if (!authenticated || !current || tab === "team") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inEditable =
+        target?.tagName === "TEXTAREA" ||
+        target?.tagName === "INPUT" ||
+        target?.tagName === "SELECT" ||
+        target?.isContentEditable;
+
+      if ((e.code === "Space" && !inEditable) || (e.code === "Space" && e.ctrlKey)) {
+        const audio = audioRef.current;
+        if (audio) {
+          e.preventDefault();
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+        }
+        return;
+      }
+
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && tab !== "trash" && !busy && !audioLoading) {
+        e.preventDefault();
+        decide(isEdited ? "edit" : "approve");
+        return;
+      }
+
+      if (e.altKey && (e.key === "ArrowRight" || e.key === "ArrowLeft") && activeItems.length > 1 && !busy) {
+        e.preventDefault();
+        const delta = e.key === "ArrowRight" ? 1 : -1;
+        setSelectedIndex((selectedIndex + delta + activeItems.length) % activeItems.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -1005,14 +1042,14 @@ const [downloadingVerified, setDownloadingVerified] = useState(false);
                     {audioLoading ? (
                       <span className="review-audio-loading">Loading…</span>
                     ) : audioUrl ? (
-                      <audio controls preload="metadata" src={audioUrl} onEnded={recordListened} />
+                      <audio ref={audioRef} controls preload="metadata" src={audioUrl} onEnded={recordListened} />
                     ) : (
                       <span className="review-audio-loading">Audio unavailable</span>
                     )}
                   </div>
 
                   <label className="review-transcript-label" htmlFor="transcript-text">
-                    Transcript <span>Edit any mistake and save anytime (even in History or Flagged).</span>
+                    Transcript <span>Edit any mistake and save anytime · Shortcuts: <code>Space</code> / <code>Ctrl+Space</code> play · <code>Ctrl+Enter</code> approve · <code>Alt+←/→</code> prev/next</span>
                   </label>
                   <textarea
                     className="review-transcript"

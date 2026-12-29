@@ -33,11 +33,20 @@ export function createApp() {
   app.use(express.json({ limit: "100kb" }));
   app.use(express.urlencoded({ extended: false, limit: "100kb" }));
 
+  // Reject path-normalization tricks (e.g. /api/review/./login) before routing
+  app.use((req, res, next) => {
+    const rawPath = (req.originalUrl || req.url || "").split("?")[0];
+    if (/(?:^|\/)\.\.?(?:\/|$)|\/\//.test(rawPath) || /%2e/i.test(rawPath)) {
+      return res.status(400).json({ error: "Invalid request path." });
+    }
+    next();
+  });
+
   // ── Routes ──────────────────────────────────────────────────
   app.use("/api", apiLimiter, apiRoutes);
 
-  app.get("/", (req, res) => {
-    res.json({ service: "azlingo-backend", docs: "/api/health" });
+  app.get("/", (_req, res) => {
+    res.json({ status: "ok" });
   });
 
   // ── Errors ──────────────────────────────────────────────────

@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { Readable } from "node:stream";
 import { asyncHandler } from "../middleware/error.js";
 import { query, withTransaction } from "../config/db.js";
 import { createPasswordHash } from "../middleware/reviewerAuth.js";
@@ -159,7 +160,7 @@ export const getReviewerActivity = asyncHandler(async (req, res) => {
 });
 
 
-export async function uploadReviewDataset(req, res) {
+export const uploadReviewDataset = asyncHandler(async (req, res) => {
   const gender = ["female", "male", "unknown"].includes(req.query.gender)
     ? req.query.gender
     : "female";
@@ -167,31 +168,41 @@ export async function uploadReviewDataset(req, res) {
   const baseUrl = (process.env.AZLINGO_ENGINE_URL || process.env.ML_ENGINE_URL || "http://127.0.0.1:5001").trim().replace(/\/$/, "");
   const mlUrl = `${baseUrl}/youtube/transcripts/stage-zip?gender=${gender}&overwrite=${overwrite}`;
 
-  const upstream = await fetch(mlUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/zip",
-      "X-Admin-Secret": process.env.ADMIN_API_SECRET || "",
-    },
-    body: req,
-    duplex: "half",
-  });
+  let upstream;
+  try {
+    upstream = await fetch(mlUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/zip",
+        "X-Admin-Secret": process.env.ADMIN_API_SECRET || "",
+      },
+      body: req,
+      duplex: "half",
+    });
+  } catch {
+    return res.status(502).json({ detail: "Speech engine is unavailable." });
+  }
 
   const data = await upstream.json().catch(() => ({ detail: "Upstream error" }));
   return res.status(upstream.status).json(data);
-}
+});
 
-export async function exportVerifiedDataset(req, res) {
+export const exportVerifiedDataset = asyncHandler(async (_req, res) => {
   const baseUrl = (process.env.AZLINGO_ENGINE_URL || process.env.ML_ENGINE_URL || "http://127.0.0.1:5001").trim().replace(/\/$/, "");
-  const upstream = await fetch(`${baseUrl}/youtube/transcripts/export-verified-zip`, {
-    headers: { "X-Admin-Secret": process.env.ADMIN_API_SECRET || "" },
-  });
-  if (!upstream.ok) {
+  let upstream;
+  try {
+    upstream = await fetch(`${baseUrl}/youtube/transcripts/export-verified-zip`, {
+      headers: { "X-Admin-Secret": process.env.ADMIN_API_SECRET || "" },
+    });
+  } catch {
+    return res.status(502).json({ detail: "Speech engine is unavailable." });
+  }
+  if (!upstream.ok || !upstream.body) {
     const data = await upstream.json().catch(() => ({ detail: "No verified clips available" }));
     return res.status(upstream.status).json(data);
   }
   res.setHeader("Content-Type", "application/zip");
   res.setHeader("Content-Disposition", 'attachment; filename="az_verified_dataset.zip"');
-  const buf = Buffer.from(await upstream.arrayBuffer());
-  return res.send(buf);
-}
+  res.setHeader("Cache-Control", "private, no-store");
+  Readable.fromWeb(upstream.body).pipe(res);
+});

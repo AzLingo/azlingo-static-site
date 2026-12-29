@@ -112,11 +112,7 @@ export const health = asyncHandler(async (req, res) => {
     db = "unavailable";
   }
   res.status(db === "ok" ? 200 : 503).json({
-    ok: db === "ok",
-    service: "azlingo-backend",
-    db,
-    uptime: Math.round(process.uptime()),
-    time: new Date().toISOString(),
+    status: db === "ok" ? "ok" : "unavailable",
   });
 });
 
